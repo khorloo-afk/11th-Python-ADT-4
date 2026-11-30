@@ -23,13 +23,18 @@ def Enqueue(Data):
 
 # Exercise 3
 def Dequeue():
-   global Queue, HeadPointer, TailPointer
-   if HeadPointer == -1 or HeadPointer > TailPointer:
-       return -1
-   DataToReturn = Queue[HeadPointer]
-   HeadPointer = HeadPointer + 1
-   return DataToReturn
-
+    global HeadPointer, TailPointer, NumberItems
+    if IsEmpty():
+        return -1
+    Data = Queue[HeadPointer]
+    HeadPointer += 1
+    if HeadPointer == 5:
+        HeadPointer = 0
+    NumberItems -= 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    return Data
 # Exercise 4
 def Peek(Data):
     global TailPointer, HeadPointer, NumberItems
