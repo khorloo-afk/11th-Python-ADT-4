@@ -31,10 +31,20 @@ def Dequeue():
    return DataToReturn
 
 # Exercise 4
-def Peek():
+def Peek(Data):
+    global TailPointer, HeadPointer, NumberItems
+    if IsFull():
+        return False
     if IsEmpty():
-        return -1
-    return Stack[TopOfStack]
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems += 1
+    return True
 
 def ShowQueue():
     # Write your code here
