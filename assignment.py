@@ -17,9 +17,7 @@ def IsEmpty():
 
 
 def IsFull():
-    # Write your code here
-    pass
-
+    return TopOfStack == 0
 
 # Exercise 2
 def Enqueue(Data):
