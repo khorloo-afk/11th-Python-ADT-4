@@ -47,8 +47,18 @@ def Peek(Data):
     return True
 
 def ShowQueue():
-    # Write your code here
-    pass
+    if IsEmpty():
+        return ""
+    Result = ""
+    Index = HeadPointer
+    for x in range(NumberItems):
+        if Result != "":
+            Result += " "
+        Result += str(Queue[Index])
+        Index += 1
+        if Index == 5:
+            Index = 0
+    return Result
 
 
 # Exercise 5
