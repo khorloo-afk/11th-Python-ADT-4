@@ -18,8 +18,18 @@ def IsFull():
 # Exercise 2
 def Enqueue(Data):
     global TailPointer, HeadPointer, NumberItems
-
-
+    if IsFull():
+        return False
+    if IsEmpty():
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems += 1
+    return True
 
 # Exercise 3
 def Dequeue():
