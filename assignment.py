@@ -42,10 +42,9 @@ def Dequeue():
 
 # Exercise 4
 def Peek():
-    if TopOfStack == -1:
-    return -1
+    if IsEmpty():
+        return -1
     return Stack[TopOfStack]
-
 
 def ShowQueue():
     # Write your code here
