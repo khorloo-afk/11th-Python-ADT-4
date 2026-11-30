@@ -10,7 +10,10 @@ NumberItems = 0
 
 
 def IsEmpty():
+    for x in range(5):
+        Stack.append(-1)
     return TopOfStack == -1
+    
 
 
 def IsFull():
