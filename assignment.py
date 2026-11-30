@@ -21,15 +21,24 @@ def IsFull():
 
 # Exercise 2
 def Enqueue(Data):
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer
+    if TailPointer == 4:
+        return False
+    TailPointer = TailPointer + 1
+    Queue[TailPointer] = Data
+    if HeadPointer == -1:
+        HeadPointer = 0
+    return True
 
 
 # Exercise 3
 def Dequeue():
-    # Write your code here
-    pass
-
+   global Queue, HeadPointer, TailPointer
+   if HeadPointer == -1 or HeadPointer > TailPointer:
+       return -1
+   DataToReturn = Queue[HeadPointer]
+   HeadPointer = HeadPointer + 1
+   return DataToReturn
 
 # Exercise 4
 def Peek():
