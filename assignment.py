@@ -47,19 +47,9 @@ def Dequeue():
     return Data
 # Exercise 4
 def Peek(Data):
-    global TailPointer, HeadPointer, NumberItems
-    if IsFull():
-        return False
     if IsEmpty():
-        HeadPointer = 0
-        TailPointer = 0
-    else:
-        TailPointer += 1
-        if TailPointer == 5:
-            TailPointer = 0
-    Queue[TailPointer] = Data
-    NumberItems += 1
-    return True
+        return -1
+    return Queue[HeadPointer]
 
 def ShowQueue():
     if IsEmpty():
