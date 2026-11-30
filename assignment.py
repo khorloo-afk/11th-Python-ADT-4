@@ -17,14 +17,8 @@ def IsFull():
 
 # Exercise 2
 def Enqueue(Data):
-    global Queue, HeadPointer, TailPointer
-    if TailPointer == 4:
-        return False
-    TailPointer = TailPointer + 1
-    Queue[TailPointer] = Data
-    if HeadPointer == -1:
-        HeadPointer = 0
-    return True
+    global TailPointer, HeadPointer, NumberItems
+
 
 
 # Exercise 3
